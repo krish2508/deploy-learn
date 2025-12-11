@@ -58,7 +58,10 @@ def create_app():
     return app
 
 
-# So you can run with: python app.py
+# So you can run: python app.py (development mode)
 if __name__ == "__main__":
     app = create_app()
     app.run(debug=True)
+
+#  This is what Gunicorn imports when you run `gunicorn app:app`
+app = create_app()
