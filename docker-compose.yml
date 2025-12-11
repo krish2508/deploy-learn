@@ -1,0 +1,19 @@
+version: "3.9"
+services:
+  db:
+    image: postgres
+    environment:
+      POSTGRES_USER: taskuser
+      POSTGRES_PASSWORD: taskpass
+      POSTGRES_DB: tasks_db
+    ports:
+      - "5433:5432"
+
+  web:
+    build: .
+    environment:
+      DATABASE_URL: postgresql+psycopg2://taskuser:taskpass@db:5432/tasks_db
+    ports:
+      - "5007:5000"
+    depends_on:
+      - db
